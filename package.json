@@ -1,0 +1,17 @@
+{
+  "name": "shadowsrotkhim-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Studio для игры «Тени Роткхима»: База, Баланс, Квесты поверх одной SQL-базы",
+  "scripts": {
+    "db:import": "node tools/import-json.js",
+    "db:dump": "node tools/dump-sql.js",
+    "db:build": "node tools/build-db.js",
+    "db:export": "node tools/export-json.js",
+    "db:check": "node tools/check-refs.js",
+    "db:verify": "node tools/verify-roundtrip.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.0.0"
+  }
+}

@@ -1,0 +1,6 @@
+node_modules/
+# собранная база — артефакт, она пересобирается из db/schema.sql + db/seed/*.sql
+build/
+*.db
+*.db-journal
+.tmp/

@@ -1,0 +1,20 @@
+-- resists: 19 записей (файл создан автоматически: npm run db:dump)
+INSERT INTO resists (id, type, name, descr, data) VALUES ('giant_koz', NULL, NULL, NULL, '{"res":"{\"slash\": -0.15, \"blunt\": 0.2}"}');
+INSERT INTO resists (id, type, name, descr, data) VALUES ('hrebetnik', NULL, NULL, NULL, '{"dt":"pierce","res":"{\"pierce\": 0.2, \"slash\": 0.1, \"blunt\": -0.2}"}');
+INSERT INTO resists (id, type, name, descr, data) VALUES ('kozhan', NULL, NULL, NULL, '{"res":"{\"slash\": -0.2, \"blunt\": 0.2}"}');
+INSERT INTO resists (id, type, name, descr, data) VALUES ('krikun', NULL, NULL, NULL, '{"dt":"blunt","res":"{\"slash\": 0.15, \"blunt\": 0.15}"}');
+INSERT INTO resists (id, type, name, descr, data) VALUES ('matka', NULL, NULL, NULL, '{"dt":"pierce"}');
+INSERT INTO resists (id, type, name, descr, data) VALUES ('mentor', NULL, NULL, NULL, '{"dt":"pierce","res":"{\"slash\": 0.1, \"pierce\": 0.1}"}');
+INSERT INTO resists (id, type, name, descr, data) VALUES ('mountain_yord', NULL, NULL, NULL, '{"dt":"blunt"}');
+INSERT INTO resists (id, type, name, descr, data) VALUES ('oli_spearman', NULL, NULL, NULL, '{"dt":"pierce"}');
+INSERT INTO resists (id, type, name, descr, data) VALUES ('order_rider', NULL, NULL, NULL, '{"res":"{\"slash\": 0.15, \"blunt\": -0.15}"}');
+INSERT INTO resists (id, type, name, descr, data) VALUES ('order_shield', NULL, NULL, NULL, '{"res":"{\"slash\": 0.25, \"pierce\": 0.25, \"blunt\": -0.2}"}');
+INSERT INTO resists (id, type, name, descr, data) VALUES ('order_spear', NULL, NULL, NULL, '{"dt":"pierce","res":"{\"slash\": 0.15, \"blunt\": -0.15}"}');
+INSERT INTO resists (id, type, name, descr, data) VALUES ('panzernik', NULL, NULL, NULL, '{"dt":"blunt","res":"{\"pierce\": 0.4, \"slash\": 0.25, \"blunt\": -0.4}"}');
+INSERT INTO resists (id, type, name, descr, data) VALUES ('prygun', NULL, NULL, NULL, '{"dt":"blunt","res":"{\"blunt\": -0.2}"}');
+INSERT INTO resists (id, type, name, descr, data) VALUES ('sagvat_yord', NULL, NULL, NULL, '{"dt":"pierce"}');
+INSERT INTO resists (id, type, name, descr, data) VALUES ('shed', NULL, NULL, NULL, '{"res":"{\"slash\": -0.15, \"blunt\": 0.2}"}');
+INSERT INTO resists (id, type, name, descr, data) VALUES ('skal_primat', NULL, NULL, NULL, '{"dt":"blunt"}');
+INSERT INTO resists (id, type, name, descr, data) VALUES ('tenetnik', NULL, NULL, NULL, '{"dt":"pierce","res":"{\"blunt\": -0.3, \"pierce\": -0.2}"}');
+INSERT INTO resists (id, type, name, descr, data) VALUES ('wing_mother', NULL, NULL, NULL, '{"res":"{\"slash\": -0.15, \"blunt\": 0.2}"}');
+INSERT INTO resists (id, type, name, descr, data) VALUES ('yord_brute', NULL, NULL, NULL, '{"dt":"blunt"}');
