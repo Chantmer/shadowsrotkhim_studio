@@ -20,8 +20,9 @@ function findRoot() {
   if (isProject(cfg.root)) return cfg.root;
   const dev = path.resolve(__dirname, '..');
   if (!app.isPackaged && isProject(dev)) return dev;
-  const nearExe = path.dirname(process.execPath);
-  if (isProject(nearExe)) return nearExe;
+  // Портативный exe распаковывается во временную папку; настоящая папка exe — в PORTABLE_EXECUTABLE_DIR.
+  const exeDir = process.env.PORTABLE_EXECUTABLE_DIR || path.dirname(process.execPath);
+  for (const d of [exeDir, path.dirname(exeDir)]) if (isProject(d)) return d;
   return null;
 }
 

@@ -23,7 +23,7 @@
           <div class="bar">
             <h2 id="q-title"></h2><span class="muted" id="q-stat"></span>
             <div class="grow"></div>
-            <div class="legend"><span><i style="background:#5c636e"></i>выбор</span><span><i style="background:var(--ok)"></i>успех / победа</span><span><i style="background:var(--bad)"></i>провал / поражение</span><span><i style="background:var(--warn)"></i>бегство</span></div>
+            <div class="legend"><span><i style="background:var(--edge)"></i>выбор</span><span><i style="background:var(--ok)"></i>успех / победа</span><span><i style="background:var(--bad)"></i>провал / поражение</span><span><i style="background:var(--warn)"></i>бегство</span></div>
             <button id="q-zo" title="Мельче">−</button><button id="q-zi" title="Крупнее">+</button>
             <button id="q-relayout" title="Убрать ручные положения блоков в этом разделе">Авто-раскладка</button>
             <button id="q-new" class="primary">+ Сцена</button>
