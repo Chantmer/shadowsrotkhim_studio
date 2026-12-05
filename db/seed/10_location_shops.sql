@@ -1,0 +1,11 @@
+-- location_shops: 10 записей (файл создан автоматически: npm run db:dump)
+INSERT INTO location_shops (location_id, pos, shop_id) VALUES ('agarut', 0, 'nitpas');
+INSERT INTO location_shops (location_id, pos, shop_id) VALUES ('agarut', 1, 'donhaesh');
+INSERT INTO location_shops (location_id, pos, shop_id) VALUES ('agarut', 2, 'sokher');
+INSERT INTO location_shops (location_id, pos, shop_id) VALUES ('beyhod', 0, 'dmut');
+INSERT INTO location_shops (location_id, pos, shop_id) VALUES ('evenmel', 0, 'evenmel');
+INSERT INTO location_shops (location_id, pos, shop_id) VALUES ('korhaym', 0, 'korhaym');
+INSERT INTO location_shops (location_id, pos, shop_id) VALUES ('madaf', 0, 'sham');
+INSERT INTO location_shops (location_id, pos, shop_id) VALUES ('makhasad', 0, 'makhasad');
+INSERT INTO location_shops (location_id, pos, shop_id) VALUES ('shotdam', 0, 'akray');
+INSERT INTO location_shops (location_id, pos, shop_id) VALUES ('shotdam', 1, 'zovoti');
