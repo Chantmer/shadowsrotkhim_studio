@@ -1,5 +1,5 @@
 -- ============================================================================
---  Тени Роткхима — схема базы данных (версия 1)
+--  Тени Роткхима — схема базы данных (версия 2)
 --  Источник правды: БЗ (rotkhim_bz_all.json), импортирована как есть.
 --
 --  Правила:
@@ -238,7 +238,16 @@ CREATE TABLE scenes (
   loc      TEXT,
   text     TEXT,
   len      INTEGER,
-  mark     TEXT
+  mark     TEXT,
+  -- граф квестов (версия 2)
+  chap     INTEGER,             -- глава
+  nxt      TEXT,                -- «Далее», если выборов нет
+  fnt      INTEGER,             -- 1: текст собирается кодом игры
+  fnti     INTEGER,             -- 1: заголовок собирается кодом игры
+  section  TEXT,               -- раздел схемы для сцен, созданных в Studio
+  is_new   INTEGER,             -- 1: сцена создана в Studio, в игре её ещё нет
+  pos_x    REAL,                -- ручное положение блока на схеме
+  pos_y    REAL
 );
 CREATE INDEX idx_scenes_quest ON scenes(quest_id);
 
@@ -262,6 +271,65 @@ CREATE TABLE texts (
   fn   TEXT,
   text TEXT,
   mark TEXT
+);
+
+-- ----------------------------------------------------- граф квестов (версия 2)
+-- Разделы схемы: глава основной линии или побочное задание.
+CREATE TABLE quest_sections (
+  id    TEXT PRIMARY KEY,        -- m1, w1, bh, ...
+  title TEXT NOT NULL,
+  kind  TEXT NOT NULL CHECK (kind IN ('main','side')),
+  loc   TEXT,                    -- где начинается (текст)
+  descr TEXT,
+  ord   INTEGER
+);
+
+-- Входы в раздел: с каких сцен начинается ветка.
+CREATE TABLE quest_section_roots (
+  section_id TEXT NOT NULL REFERENCES quest_sections(id) ON DELETE CASCADE,
+  pos        INTEGER NOT NULL,
+  scene_id   TEXT NOT NULL,
+  hook       TEXT,               -- как вход выглядит в игре: «Вас зовёт Ратс»
+  PRIMARY KEY (section_id, pos)
+);
+
+-- Выборы в сцене. Обычный переход: go. Проверка навыка: ck_* (успех/провал).
+-- Цели переходов без FOREIGN KEY: бывают служебные (@hub, @bg, @arrive).
+CREATE TABLE scene_choices (
+  scene_id TEXT NOT NULL REFERENCES scenes(id) ON DELETE CASCADE,
+  pos      INTEGER NOT NULL,
+  text     TEXT,
+  go       TEXT,
+  ck_skill TEXT,
+  ck_dc    INTEGER,
+  ck_ok    TEXT,
+  ck_fail  TEXT,
+  cost     INTEGER,              -- цена в меди
+  once     INTEGER,              -- 1: выбор пропадает после использования
+  has_cond INTEGER,              -- 1: условие появления задано кодом игры
+  has_act  INTEGER,              -- 1: при выборе выполняется код игры
+  PRIMARY KEY (scene_id, pos)
+);
+
+CREATE TABLE scene_combats (
+  scene_id TEXT PRIMARY KEY REFERENCES scenes(id) ON DELETE CASCADE,
+  win      TEXT,
+  lose     TEXT,
+  flee     TEXT,
+  spare    TEXT
+);
+
+CREATE TABLE scene_combat_foes (
+  scene_id TEXT NOT NULL REFERENCES scene_combats(scene_id) ON DELETE CASCADE,
+  pos      INTEGER NOT NULL,
+  enemy_id TEXT NOT NULL,
+  PRIMARY KEY (scene_id, pos)
+);
+
+-- Навыки и характеристики, по которым бывают проверки в сценах.
+CREATE TABLE check_skills (
+  name TEXT PRIMARY KEY,
+  ord  INTEGER
 );
 
 -- ------------------------------------------------------------------ баланс

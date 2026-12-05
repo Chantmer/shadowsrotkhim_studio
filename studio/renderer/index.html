@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+<title>Тени Роткхима — Studio</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">Тени Роткхима <span>Studio</span></div>
+  <nav class="tabs" id="tabs">
+    <button data-tab="bz" class="on">База</button>
+    <button data-tab="quests">Схема квестов</button>
+    <button data-tab="balance">Баланс</button>
+  </nav>
+  <div class="status">
+    <button id="b-checks" title="Найти ссылки на id, которых нет в таблицах">Проверка</button>
+    <button id="b-journal" title="Все правки в Studio, с откатом">Журнал</button>
+    <span id="pending" class="pill" title="Правки, которые ещё не записаны в db/seed">—</span>
+    <button id="b-seed" class="primary" title="Записать базу в db/seed/*.sql: эти файлы коммитятся в git">Записать в seed</button>
+    <button id="b-more" title="Ещё">⋯</button>
+    <div id="more" class="menu" hidden>
+      <button data-act="rebuild">Пересобрать базу из seed (отменить незаписанные правки)</button>
+      <button data-act="pick">Открыть другую папку проекта…</button>
+      <button data-act="reveal">Показать папку проекта</button>
+    </div>
+  </div>
+</header>
+<main>
+  <section id="tab-bz" class="tab on"></section>
+  <section id="tab-quests" class="tab"></section>
+  <section id="tab-balance" class="tab"></section>
+  <section id="noproject" class="empty" hidden>
+    <h2>Проект не открыт</h2>
+    <p>Укажите папку репозитория shadowsrotkhim_studio: в ней должен лежать <code>db/schema.sql</code>.</p>
+    <button class="primary" id="b-pick">Выбрать папку…</button>
+  </section>
+</main>
+<div id="modal" class="modal" hidden><div class="box"><div class="mh"><h3></h3><button class="x" data-close>×</button></div><div class="mb"></div></div></div>
+<div id="toast" class="toast" hidden></div>
+<script src="labels.js"></script>
+<script src="app.js"></script>
+<script src="bz.js"></script>
+<script src="quests.js"></script>
+<script src="balance.js"></script>
+</body>
+</html>
