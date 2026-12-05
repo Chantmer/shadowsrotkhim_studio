@@ -56,3 +56,72 @@ window.LABELS = {
   },
   longText: new Set(['descr', 'text', 't', 'info', 'closed', 'src', 'value']),
 };
+
+// Разделы вкладки «База»: кнопки вверху, как в старой БЗ. Предметы разбиты по виду (kind).
+window.LABELS.views = [
+  ['Предметы', [
+    { key: 'weapon', table: 'items', where: { kind: 'weapon' }, label: 'Оружие', cols: ['id', 'name', '$dice', 'atk', 'dmg_type', 'price', 'weight', '$flags'],
+      note: 'Урон — кубы оружия (кубов × грани + бонус). Атака прибавляется к броску попадания.' },
+    { key: 'armor', table: 'items', where: { kind: 'armor' }, label: 'Броня', cols: ['id', 'name', 'slot', 'armor_class', 'defense', 'warm', 'dry', 'price', 'weight', '$flags'] },
+    { key: 'consumable', table: 'items', where: { kind: 'consumable' }, label: 'Расходники', cols: ['id', 'name', 'subkind', 'use', 'shelf_f', 'shelf_r', 'price', 'weight', '$flags'] },
+    { key: 'material', table: 'items', where: { kind: 'material' }, label: 'Материалы', cols: ['id', 'name', 'subkind', 'comb', 'price', 'weight', 'descr'] },
+  ]],
+  ['Существа', [
+    { key: 'enemies', table: 'enemies', label: 'Противники', cols: ['id', 'name', '$kind', 'hp', 'kd', '$hit', 'xp', '$copper', '$flags'],
+      note: 'HP, КД и атака — итоговые значения. Бонусы (HP бонус, КД бонус) — осознанные исключения. Добыча — в карточке противника.' },
+    { key: 'npc', table: 'npc', label: 'NPC' },
+    { key: 'companions', table: 'companions', label: 'Компаньоны' },
+    { key: 'factions', table: 'factions', label: 'Фракции' },
+  ]],
+  ['Мир', [
+    { key: 'locations', table: 'locations', label: 'Локации' },
+    { key: 'regions', table: 'regions', label: 'Регионы и погода' },
+    { key: 'encounters', table: 'encounters', label: 'Энкаунтеры', cols: ['id', 'type', 'region', 'ord', 't'] },
+    { key: 'loot_tables', table: 'loot_tables', label: 'Лут-таблицы' },
+  ]],
+  ['Экономика', [
+    { key: 'shops', table: 'shops', label: 'Магазины' },
+    { key: 'trade', table: 'trade', label: 'Правила цен' },
+    { key: 'recipes', table: 'recipes', label: 'Крафт' },
+    { key: 'rewards', table: 'rewards', label: 'Награды' },
+  ]],
+  ['Бой и состояния', [
+    { key: 'damage', table: 'damage', label: 'Типы урона' },
+    { key: 'resists', table: 'resists', label: 'Резисты врагов' },
+    { key: 'status', table: 'status', label: 'Эффекты и статусы' },
+  ]],
+  ['Навыки', [
+    { key: 'skills', table: 'skills', label: 'Навыки' },
+    { key: 'check_skills', table: 'check_skills', label: 'Для проверок' },
+  ]],
+  ['Сюжет и тексты', [
+    { key: 'quests', table: 'quests', label: 'Квесты' },
+    { key: 'scenes', table: 'scenes', label: 'Сцены' },
+    { key: 'quest_sections', table: 'quest_sections', label: 'Разделы схемы' },
+    { key: 'texts', table: 'texts', label: 'Вне сюжета' },
+  ]],
+  ['Служебное', [
+    { key: 'meta', table: 'meta', label: 'Meta' },
+  ]],
+];
+
+// Блоки полей в карточке. Поля, которых нет в списке, уходят в «Другие поля» (свёрнуто).
+window.LABELS.sections = {
+  weapon: [['Основное', ['id', 'name', 'kind', 'subkind', 'descr']], ['Бой', ['dice_n', 'dice_d', 'dice_b', 'atk', 'dmg_type', 'dur']],
+    ['Свойства', ['light', 'twoh', 'ranged', 'ammo', 'poison', 'is_unique']], ['Цена и вес', ['price', 'weight']]],
+  armor: [['Основное', ['id', 'name', 'kind', 'subkind', 'descr']], ['Защита', ['slot', 'armor_class', 'defense', 'warm', 'dry', 'res', 'dur']],
+    ['Свойства', ['is_unique']], ['Цена и вес', ['price', 'weight']]],
+  consumable: [['Основное', ['id', 'name', 'kind', 'subkind', 'descr']], ['Действие', ['use', 'dish', 'shelf_f', 'shelf_r', 'poison']],
+    ['Свойства', ['is_unique']], ['Цена и вес', ['price', 'weight']]],
+  material: [['Основное', ['id', 'name', 'kind', 'subkind', 'descr']], ['Свойства', ['comb', 'is_unique']], ['Цена и вес', ['price', 'weight']]],
+  enemies: [['Основное', ['id', 'name']], ['Бой', ['hp', 'hp_b', 'kd', 'kd_b', 'atk', 'nat_atk', 'dmg_n', 'dmg_d', 'dmg_b', 'dmg_type']],
+    ['Характеристики', ['str', 'dex', 'endurance', 'per', 'intel', 'spi', 'cha']],
+    ['Свойства', ['human', 'leader', 'ranged', 'light', 'is_unique', 'fly']], ['Награда', ['xp', 'cu_min', 'cu_max']],
+    ['Снаряжение', ['gear', 'inv']]],
+  locations: [['Основное', ['id', 'name', 'kind', 'region', 'terrain', 'danger', 'descr', 'info']],
+    ['Доступ', ['is_open', 'closed']], ['На карте', ['x', 'y']], ['Что есть', ['rest', 'smith', 'stash', 'virtual', 'wild', 'forage', 'hunt']]],
+  recipes: [['Основное', ['id', 'name', 'type', 'grp']], ['Навык', ['skill', 'level', 'need_int', 'tool']], ['Результат', ['out_item', 'qty', 'price']]],
+  scenes: [['Основное', ['id', 'title', 'quest_id', 'chap', 'section', 'loc']], ['Текст', ['text']], ['Переходы', ['nxt']],
+    ['Служебное', ['len', 'mark', 'fnt', 'fnti', 'is_new', 'pos_x', 'pos_y']]],
+  rewards: [['Основное', ['id', 'quest_id', 'scene_id', 'kind', 'item_id', 'amount']], ['Откуда в коде', ['expr', 'src_file', 'src_line', 'src']]],
+};
