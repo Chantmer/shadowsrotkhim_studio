@@ -2,13 +2,13 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'">
 <title>Тени Роткхима — Studio</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <header class="top">
-  <div class="brand">Тени Роткхима <span>Studio</span></div>
+  <div class="brand"><small>Тени Роткхима · Studio</small><b>Игровые данные</b></div>
   <nav class="tabs" id="tabs">
     <button data-tab="bz" class="on">База</button>
     <button data-tab="quests">Схема квестов</button>
@@ -24,6 +24,9 @@
       <button data-act="rebuild">Пересобрать базу из seed (отменить незаписанные правки)</button>
       <button data-act="pick">Открыть другую папку проекта…</button>
       <button data-act="reveal">Показать папку проекта</button>
+      <hr>
+      <button data-act="theme-light">Тема: светлая (пергамент)</button>
+      <button data-act="theme-dark">Тема: тёмная</button>
     </div>
   </div>
 </header>

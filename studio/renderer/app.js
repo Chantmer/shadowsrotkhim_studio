@@ -13,7 +13,13 @@ const App = {
   current: 'bz',
   schema: null,
 
+  setTheme(t) {
+    document.documentElement.dataset.theme = t;
+    localStorage.setItem('theme', t);
+  },
+
   async start() {
+    this.setTheme(localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
     $('#tabs').addEventListener('click', (e) => { const b = e.target.closest('button[data-tab]'); if (b) this.show(b.dataset.tab); });
     $('#b-seed').onclick = () => this.writeSeed();
     $('#b-checks').onclick = () => this.showChecks();
@@ -56,7 +62,7 @@ const App = {
     if (!i) return;
     const p = $('#pending');
     p.textContent = i.pending ? `не записано в seed: ${i.pending}` : 'seed актуален';
-    p.classList.toggle('dirty', !!i.pending);
+    p.classList.toggle('dirty', !!i.pending); p.classList.toggle('ok', !i.pending);
     p.title = 'Папка проекта: ' + i.root;
   },
 
@@ -78,6 +84,7 @@ const App = {
 
   async menu(a) {
     $('#more').hidden = true;
+    if (a.startsWith('theme-')) { this.setTheme(a.slice(6)); return; }
     try {
       if (a === 'rebuild') {
         if (!confirm('Пересобрать рабочую базу из db/seed? Правки, не записанные в seed, пропадут.')) return;
