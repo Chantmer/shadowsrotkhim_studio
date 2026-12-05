@@ -1,0 +1,25 @@
+-- check_skills: 24 записей (файл создан автоматически: npm run db:dump)
+INSERT INTO check_skills (name, ord) VALUES ('Акробатика', 1);
+INSERT INTO check_skills (name, ord) VALUES ('Анализ', 2);
+INSERT INTO check_skills (name, ord) VALUES ('Атлетика', 3);
+INSERT INTO check_skills (name, ord) VALUES ('Выживание', 4);
+INSERT INTO check_skills (name, ord) VALUES ('Выслеживание', 5);
+INSERT INTO check_skills (name, ord) VALUES ('Выступление', 6);
+INSERT INTO check_skills (name, ord) VALUES ('Запугивание', 7);
+INSERT INTO check_skills (name, ord) VALUES ('История', 8);
+INSERT INTO check_skills (name, ord) VALUES ('Ловкость рук', 9);
+INSERT INTO check_skills (name, ord) VALUES ('Медицина', 10);
+INSERT INTO check_skills (name, ord) VALUES ('Обман', 11);
+INSERT INTO check_skills (name, ord) VALUES ('Проницательность', 12);
+INSERT INTO check_skills (name, ord) VALUES ('Религия', 13);
+INSERT INTO check_skills (name, ord) VALUES ('Скрытность', 14);
+INSERT INTO check_skills (name, ord) VALUES ('Убеждение', 15);
+INSERT INTO check_skills (name, ord) VALUES ('Фауна', 16);
+INSERT INTO check_skills (name, ord) VALUES ('Флора', 17);
+INSERT INTO check_skills (name, ord) VALUES ('Сила', 18);
+INSERT INTO check_skills (name, ord) VALUES ('Выносливость', 19);
+INSERT INTO check_skills (name, ord) VALUES ('Ловкость', 20);
+INSERT INTO check_skills (name, ord) VALUES ('Восприятие', 21);
+INSERT INTO check_skills (name, ord) VALUES ('Интеллект', 22);
+INSERT INTO check_skills (name, ord) VALUES ('Харизма', 23);
+INSERT INTO check_skills (name, ord) VALUES ('Дух', 24);

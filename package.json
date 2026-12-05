@@ -1,17 +1,52 @@
 {
   "name": "shadowsrotkhim-studio",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Studio для игры «Тени Роткхима»: База, Баланс, Квесты поверх одной SQL-базы",
   "scripts": {
+    "studio": "electron .",
+    "studio:dist": "electron-builder --win portable nsis",
+    "studio:dir": "electron-builder --dir",
     "db:import": "node tools/import-json.js",
     "db:dump": "node tools/dump-sql.js",
     "db:build": "node tools/build-db.js",
     "db:export": "node tools/export-json.js",
     "db:check": "node tools/check-refs.js",
-    "db:verify": "node tools/verify-roundtrip.js"
+    "db:verify": "node tools/verify-roundtrip.js",
+    "db:quests": "node tools/import-quests.js"
   },
-  "dependencies": {
-    "better-sqlite3": "^12.0.0"
+  "main": "studio/main.js",
+  "devDependencies": {
+    "better-sqlite3": "^12.0.0",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.chantmer.shadowsrotkhim.studio",
+    "productName": "Rotkhim Studio",
+    "npmRebuild": false,
+    "files": [
+      "package.json",
+      "studio/**/*",
+      "tools/lib/seed.js",
+      "tools/lib/spec.js",
+      "tools/lib/checks.js"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        "portable",
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "portable": {
+      "artifactName": "RotkhimStudio-${version}-portable.exe"
+    }
   }
 }

@@ -126,7 +126,9 @@ const SEED_ORDER = [
   'meta', 'items', 'enemies', 'enemy_loot', 'recipes', 'recipe_materials', 'shops', 'shop_stock',
   'locations', 'location_shops', 'encounters', 'encounter_foes', 'npc', 'factions',
   'companions', 'skills', 'regions', 'loot_tables', 'trade', 'damage', 'resists', 'status',
-  'quests', 'scenes', 'rewards', 'texts', 'balance_packs', 'balance_overrides',
+  'quests', 'scenes', 'rewards', 'texts',
+  'check_skills', 'quest_sections', 'quest_section_roots', 'scene_choices', 'scene_combats', 'scene_combat_foes',
+  'balance_packs', 'balance_overrides',
 ];
 
 module.exports = { TABLES, SEED_ORDER };
